@@ -4,7 +4,7 @@
     "baseUrl": ".",
     "paths": {
       "@cv": [
-        "./cv.json"
+        "./minimalist_template/cv.json"
       ],
       "@/*": [
         "src/*"

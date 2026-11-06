@@ -74,7 +74,7 @@ pnpm create astro@latest -- --template midudev/minimalist-portfolio-json
 ```
 
 ### 2. Añade tu contenido:
-Edita el archivo `cv.json` para crear tu propio Portafolio/CV imprimible.
+Edita `minimalist_template/cv.json` para actualizar el CV en español y `minimalist_template/cv_english.json` para actualizar la versión en inglés.
 ### 3. Lanza el servidor de desarrollo:
 
 ```bash
@@ -99,6 +99,5 @@ pnpm dev
 ## 🔑 Licencia
 
 [MIT](LICENSE.txt) - Creado por [**midudev**](https://midu.dev).
-
 
 

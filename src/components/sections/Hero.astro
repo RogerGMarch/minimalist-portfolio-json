@@ -72,7 +72,7 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ")
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Icon />
+                {Icon ? <Icon /> : network}
               </a>
             )
           })
