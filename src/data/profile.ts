@@ -259,6 +259,35 @@ export const profile = {
       url: "https://medium.com/@rogergmarch/deciphering-stances-on-twitter-enhancing-sentiment-analysis-with-bert-adapters-14389fc3e71c",
       repository: "https://github.com/RogerGMarch/Stance_Detection_SemEval_2017",
     },
+    {
+      id: "smartcap",
+      name: "SmartCAP",
+      description: "Hackathon-finalist prototype that monitors healthcare-facility saturation and flags local outbreak signals, helping predict peak times and improve access for elderly patients.",
+      highlights: ["Real-time monitoring", "Digital twin", "Mapbox", "OpenRouteService", "R Shiny"],
+      url: "https://smart-cap-rogergmarchs-projects.vercel.app/",
+    },
+    {
+      id: "traffic-cam",
+      name: "Traffic Cam Photobooth BCN",
+      description: "Web app that finds the nearest traffic camera in Catalonia so you can take a selfie with it, raising awareness of everyday urban surveillance.",
+      highlights: ["Web application", "Geolocation", "Urban surveillance", "Public awareness"],
+      url: "https://traffic-cam-photobooth-bcn.pages.dev/es/",
+      repository: "https://github.com/RogerGMarch/traffic_cam_photobooth_bcn",
+    },
+    {
+      id: "find-my-kebab",
+      name: "Find My Kebab",
+      description: "Interactive map that ranks Barcelona kebab shops into colour-coded tiers using scraped reviews, sentiment analysis, and topic modeling.",
+      highlights: ["Web scraping", "Sentiment analysis", "Topic modeling", "Mapbox"],
+      url: "http://findmykebab.com",
+    },
+    {
+      id: "he3-detectors",
+      name: "Data Analysis of 3He Gas-Filled Detectors",
+      description: "Digital pulse-analysis methodology for 3He neutron counters at CERN's n_TOF facility, using fast digitizers and high-throughput computing for event identification and calibration.",
+      highlights: ["Signal processing", "CERN n_TOF", "C++", "ROOT", "HTCondor/SLURM"],
+      url: "https://diposit.ub.edu/dspace/bitstream/2445/188721/1/GONZ%C3%81LEZ%20MARCH%20ROGER_6057630_assignsubmission_file_TFG-Gonzalez-March-Roger.pdf",
+    },
   ] satisfies Project[],
   awards: [
     {
@@ -291,7 +320,19 @@ export const profile = {
     { id: "research", name: "Research", skills: ["Experimental design", "Statistical analysis", "Network science", "Scientific writing", "Data visualization"] },
     { id: "languages", name: "Languages", skills: ["Spanish (native)", "Catalan (native)", "English (C1)"] },
   ],
-  portfolioProjectIds: ["expanded-voices", "rampa", "climate-shelters", "temporal-comorbidity", "multiplex-collaboration"],
+  portfolioProjectIds: [
+    "expanded-voices",
+    "rampa",
+    "climate-shelters",
+    "temporal-comorbidity",
+    "multiplex-collaboration",
+    "smartcap",
+    "bizkaia",
+    "traffic-cam",
+    "stance-detection",
+    "find-my-kebab",
+    "he3-detectors",
+  ],
 }
 
 export const byId = <T extends { id: string }>(items: T[], ids: string[]) =>
