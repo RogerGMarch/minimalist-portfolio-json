@@ -2,31 +2,81 @@
 import Section from "../Section.astro"
 import { profile } from "@/data/profile"
 
+import AWS from "@/icons/aws.astro"
+import Git from "@/icons/git.astro"
+import GitHub from "@/icons/GitHub.astro"
+import HTML from "@/icons/html.astro"
+import HuggingFace from "@/icons/HuggingFace.astro"
+import Jupyter from "@/icons/jupyter.astro"
+import Next from "@/icons/next.astro"
+import Pandas from "@/icons/pandas.astro"
+import Python from "@/icons/python.astro"
+import PyTorch from "@/icons/pytorch.astro"
+import Scikitlearn from "@/icons/scikitlearn.astro"
+import SLURM from "@/icons/slurm.astro"
+import Snowflake from "@/icons/snowflake.astro"
+import SpaCy from "@/icons/spacy.astro"
+import SQL from "@/icons/sql.astro"
+import Tableau from "@/icons/tableau.astro"
+import TensorFlow from "@/icons/tensorflow.astro"
+import TypeScript from "@/icons/type.astro"
+
+// Keys are skill names lower-cased with spaces, dots and dashes removed.
+const SKILL_ICONS: Record<string, any> = {
+  aws: AWS,
+  git: Git,
+  github: GitHub,
+  html: HTML,
+  huggingface: HuggingFace,
+  jupyter: Jupyter,
+  nextjs: Next,
+  pandas: Pandas,
+  python: Python,
+  pytorch: PyTorch,
+  scikitlearn: Scikitlearn,
+  slurm: SLURM,
+  snowflake: Snowflake,
+  spacy: SpaCy,
+  sql: SQL,
+  tableau: Tableau,
+  tensorflow: TensorFlow,
+  typescript: TypeScript,
+}
+
+const iconFor = (skill: string) => SKILL_ICONS[skill.toLowerCase().replace(/[\s.\-]/g, "")]
 ---
 
 <Section title="Skills">
   <ul>
     {
-      profile.skillGroups.map(({ name, skills }) => {
-        return <li class="group">
+      profile.skillGroups.map(({ name, skills }) => (
+        <li class="group">
           <strong>{name}</strong>
-          <span>{skills.join(" · ")}</span>
+          <ul class="skills">
+            {skills.map((skill) => {
+              const Icon = iconFor(skill)
+              return (
+                <li>
+                  {Icon && <Icon />}
+                  <span>{skill}</span>
+                </li>
+              )
+            })}
+          </ul>
         </li>
-      })
+      ))
     }
   </ul>
 </Section>
 
-
-
 <style>
   ul {
     display: grid;
-    gap: 10px;
+    gap: 12px;
   }
 
   .group {
-    align-items: baseline;
+    align-items: start;
     color: black;
     display: grid;
     grid-template-columns: 180px 1fr;
@@ -34,15 +84,31 @@ import { profile } from "@/data/profile"
     gap: 12px;
   }
 
-  .group span {
-    color: #555;
-    line-height: 1.5;
+  .group strong {
+    padding-top: 0.2rem;
+  }
+
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .skills li {
+    align-items: center;
+    background: #eee;
+    border-radius: 6px;
+    color: black;
+    display: flex;
+    font-weight: 500;
+    gap: 4px;
+    padding: 0.2rem 0.6rem;
   }
 
   @media (width <= 700px) {
     .group {
       grid-template-columns: 1fr;
-      gap: 2px;
+      gap: 4px;
     }
   }
 </style>
