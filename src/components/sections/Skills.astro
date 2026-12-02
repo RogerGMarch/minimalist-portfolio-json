@@ -20,10 +20,37 @@ import SQL from "@/icons/sql.astro"
 import Tableau from "@/icons/tableau.astro"
 import TensorFlow from "@/icons/tensorflow.astro"
 import TypeScript from "@/icons/type.astro"
+import Bash from "@/icons/bash.astro"
+import Carto from "@/icons/carto.astro"
+import CPlusPlus from "@/icons/cplusplus.astro"
+import DuckDB from "@/icons/duckdb.astro"
+import FastAPI from "@/icons/fastapi.astro"
+import GeoPandas from "@/icons/geopandas.astro"
+import JavaScript from "@/icons/javascript.astro"
+import Mapbox from "@/icons/mapbox.astro"
+import Neo4j from "@/icons/neo4j.astro"
+import OpenStreetMap from "@/icons/openstreetmap.astro"
+import PostgreSQL from "@/icons/postgresql.astro"
+import Pydantic from "@/icons/pydantic.astro"
+import ReactIcon from "@/icons/react.astro"
 
-// Keys are skill names lower-cased with spaces, dots and dashes removed.
+// Keys are skill names lower-cased with spaces, dots, dashes, slashes and "+" removed.
 const SKILL_ICONS: Record<string, any> = {
   aws: AWS,
+  bash: Bash,
+  c: CPlusPlus,
+  carto: Carto,
+  duckdb: DuckDB,
+  fastapi: FastAPI,
+  geopandas: GeoPandas,
+  javascript: JavaScript,
+  mapbox: Mapbox,
+  neo4j: Neo4j,
+  osmnx: OpenStreetMap,
+  postgresqlpostgis: PostgreSQL,
+  pydanticai: Pydantic,
+  react: ReactIcon,
+  transformers: HuggingFace,
   git: Git,
   github: GitHub,
   html: HTML,
@@ -43,7 +70,7 @@ const SKILL_ICONS: Record<string, any> = {
   typescript: TypeScript,
 }
 
-const iconFor = (skill: string) => SKILL_ICONS[skill.toLowerCase().replace(/[\s.\-]/g, "")]
+const iconFor = (skill: string) => SKILL_ICONS[skill.toLowerCase().replace(/[\s.\-\/+]/g, "")]
 ---
 
 <Section title="Skills">
