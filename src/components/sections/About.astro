@@ -1,11 +1,11 @@
 ---
 import Section from "../Section.astro"
 
-import { basics } from "@cv"
-const { summary } = basics
+import { profile } from "@/data/profile"
+const { summary } = profile.basics
 ---
 
-<Section title="Sobre mí">
+<Section title="About">
   <p>
     {summary}
   </p>

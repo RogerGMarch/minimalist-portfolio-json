@@ -3,9 +3,6 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@cv": [
-        "./minimalist_template/cv.json"
-      ],
       "@/*": [
         "src/*"
       ]

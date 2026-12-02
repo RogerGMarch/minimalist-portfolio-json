@@ -2,14 +2,16 @@
 import GitHub from "@/icons/GitHub.astro"
 import Section from "../Section.astro"
 
-import { projects } from "@cv"
+import { byId, profile } from "@/data/profile"
+
+const projects = byId(profile.projects, profile.portfolioProjectIds)
 ---
 
-<Section title="Proyectos">
+<Section title="Projects">
   <ul>
     {
       projects.map(
-        ({ url, description, highlights, name, isActive, github }) => {
+        ({ url, description, highlights, name, repository }) => {
           return (
             <li>
               <article>
@@ -18,11 +20,10 @@ import { projects } from "@cv"
                     <a href={url} target="_blank" title={`Ver el proyecto ${name}`}>
                       {name}
                     </a>
-                    {isActive && <span>•</span>}
-                    {github && (
+                    {repository && (
                       <a
                         class="github-code-link"
-                        href={github}
+                        href={repository}
                         target="_blank"
                         title={`Ver código fuente del proyecto ${name}`}
                       >
@@ -49,14 +50,14 @@ import { projects } from "@cv"
 <style>
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1rem;
     margin-inline: -16px;
   }
 
   article {
     border-radius: 8px;
-    border: 1px solid #f2f2f2;
+    border: 2px solid #f2f2f2;
     gap: 16px;
     display: flex;
     flex-direction: column;
@@ -84,11 +85,13 @@ import { projects } from "@cv"
     font-size: 0.75rem;
     line-height: 1.2rem;
     margin-bottom: 4px;
+    
   }
 
   article h3 span {
     color: rgb(0, 188, 47);
     animation-name: flicker;
+    font-size:1.4rem ;
     animation-duration: 3s;
     animation-timing-function: ease-in;
     animation-iteration-count: infinite;

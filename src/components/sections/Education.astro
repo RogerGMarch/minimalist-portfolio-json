@@ -1,17 +1,14 @@
 ---
 import Section from "../Section.astro"
 
-import { education } from "@cv"
+import { profile } from "@/data/profile"
 ---
 
-<Section title="Educación">
+<Section title="Education">
   <ul>
     {
-      education.map(({ institution, startDate, endDate, area }) => {
-        const startYear = new Date(startDate).getFullYear()
-        const endYear =
-          endDate != null ? new Date(endDate).getFullYear() : "Actual"
-        const years = `${startYear} - ${endYear}`
+      profile.education.map(({ institution, start, end, degree }) => {
+        const years = `${start.slice(0, 4)} - ${end}`
 
         return (
           <li>
@@ -25,7 +22,7 @@ import { education } from "@cv"
               </header>
 
               <footer>
-                <p>{area}</p>
+                <p>{degree}</p>
               </footer>
             </article>
           </li>

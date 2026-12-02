@@ -1,43 +1,27 @@
 ---
 import Section from "../Section.astro"
 
-import { work } from "@cv"
+import { profile } from "@/data/profile"
 ---
 
-<Section title="Experience">
+<Section title="Awards">
   <ul>
     {
-      work.map(
-        ({ name, startDate, endDate, position, summary, highlights, url }) => {
-          const startYear = new Date(startDate).getFullYear()
-          const endYear =
-            endDate != null ? new Date(endDate).getFullYear() : "Actual"
-
+      profile.awards.map(
+        ({ title, year, awarder, summary, url }) => {
           return (
             <li>
               <article>
                 <header>
                   <div>
-                    <h3>
-                      <a href={url} title={`Ver ${name}`} target="_blank">
-                        {name}
+                    <a href={url} title={`View ${title}`} target="_blank">
+                        {title}
                       </a>
-                    </h3>
-                    <h4>{position}</h4>
+                    <h4>{awarder}</h4>
                   </div>
 
                   <div>
-                    <time 
-                      datetime={startDate}
-                      data-title={startDate}>
-                        {startYear}
-                    </time>
-                    {" - "}
-                    <time 
-                      datetime={endDate}
-                      data-title={endDate}>
-                        {endYear}
-                    </time>
+                    <time>{year}</time>
                   </div>
                 </header>
 
@@ -52,6 +36,7 @@ import { work } from "@cv"
     }
   </ul>
 </Section>
+
 
 <style>
   ul {
